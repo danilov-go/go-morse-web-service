@@ -1,15 +1,13 @@
-name: Go Unit Tests
+name: autotests
 
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-
 jobs:
-  build-and-test:
+  run-tests:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -21,9 +19,7 @@ jobs:
 
       - name: Install dependencies
         run: go mod tidy
-
-      - name: Build
-        run: go build -v ./cmd/...
-
-      - name: Run Unit Tests
+      - name: Build server binary
+        run: go build -o server ./cmd/server/main.go
+      - name: Run all tests
         run: go test -v ./...

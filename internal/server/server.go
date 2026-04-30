@@ -13,7 +13,7 @@ type Server struct {
 	Server *http.Server
 }
 
-// New — конструктор, который инициализирует роутер, прописывает эндпоинты и настраивает критические параметры безопасности (таймауты)
+// New — конструктор, который инициализирует роутер, прописывает эндпоинты и настраивает таймауты
 func New(logger *log.Logger) *Server {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", handlers.OpenHandler)
