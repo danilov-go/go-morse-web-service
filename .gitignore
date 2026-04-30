@@ -1,2 +1,9 @@
+app
+server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
 .DS_Store
 20*

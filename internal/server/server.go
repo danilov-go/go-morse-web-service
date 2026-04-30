@@ -19,7 +19,7 @@ func New(logger *log.Logger) *Server {
 	mux.HandleFunc("/", handlers.OpenHandler)
 	mux.HandleFunc("/upload", handlers.ParsHandler)
 	server := &http.Server{
-		Addr:         "localhost:8080",
+		Addr:         ":8080",
 		Handler:      mux,
 		ErrorLog:     logger,
 		ReadTimeout:  time.Duration(5 * time.Second),
