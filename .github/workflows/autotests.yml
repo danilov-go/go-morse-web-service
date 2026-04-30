@@ -20,6 +20,6 @@ jobs:
       - name: Install dependencies
         run: go mod tidy
       - name: Build server binary
-        run: go build -o server ./cmd/server/main.go
+        run: go build -o server ./cmd/main.go
       - name: Run all tests
         run: go test -v ./...
